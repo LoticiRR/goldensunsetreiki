@@ -3,6 +3,8 @@
 import json, os, pathlib
 
 SITE = "https://goldensunsetreiki.com"
+IG = "https://www.instagram.com/healing_reiki_/"
+IG_HANDLE = "@healing_reiki_"
 SPA = "https://alissaonlinestore.square.site/"
 NAME = "Golden Sunset Reiki"
 PHONE = "(575) 740-3470"
@@ -77,6 +79,8 @@ details p{margin:.7rem 0 0}
 .cta{background:var(--plum);color:#fff;text-align:center}
 .cta h2{color:#fff}.cta p{color:#fbe3c4;max-width:36rem;margin:0 auto 1rem}
 .cta .btns{justify-content:center}
+.iglink{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
+.ig{width:1.15em;height:1.15em;flex:none}
 .photo{width:100%;height:auto;border-radius:16px;box-shadow:0 18px 40px -18px #3d2240;display:block}
 .thumb{width:120px;height:150px;object-fit:cover;border-radius:12px;float:right;margin:0 0 .6rem 1rem}
 .portrait{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(180deg,#7a3b54,#e8964a);display:flex;align-items:flex-end;justify-content:center;color:#fff;font-size:.9rem;padding:1rem;text-align:center}
@@ -88,6 +92,8 @@ footer p{margin:0 0 .4rem}
 .legal{border-top:1px solid #4a3450;padding:1rem 1.25rem;text-align:center;font-size:.85rem;color:#c8b3c3}
 .legal a{color:#e9c58a}
 """
+
+IGICON = '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'
 
 LOGO = """<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b84b"/><stop offset="1" stop-color="#e8964a"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#2b1a2e"/><path d="M14 38a18 18 0 0 1 36 0z" fill="url(#lg)"/><g stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round"><path d="M32 13v5M18 18l3 3.5M46 18l-3 3.5M10 29h4.5M54 29h-4.5"/></g><path d="M6 44h52" stroke="#c9787a" stroke-width="3" stroke-linecap="round"/><path d="M14 50h36" stroke="#c9787a" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>"""
 
@@ -101,6 +107,7 @@ def schema():
         "@id": SITE + "/#business",
         "name": NAME,
         "url": SITE + "/",
+        "sameAs": [IG],
         "telephone": PHONE,
         "description": "Reiki sessions with Reiki Master Darlene Hanson at Alissa & Company Spa in Truth or Consequences, New Mexico.",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR, "addressLocality": CITY,
@@ -149,7 +156,7 @@ def page(path, title, desc, body, extra_ld=None):
 </main>
 <footer>
 <div class="wrap">
-<div><h2>{NAME}</h2><p>Reiki with Darlene Hanson, Reiki Master</p><p>At <a href="{SPA}" rel="noopener">Alissa &amp; Company Spa</a></p></div>
+<div><h2>{NAME}</h2><p>Reiki with Darlene Hanson, Reiki Master</p><p>At <a href="{SPA}" rel="noopener">Alissa &amp; Company Spa</a></p><p><a class="iglink" href="{IG}" rel="noopener">{IGICON}<span>Instagram {IG_HANDLE}</span></a></p></div>
 <div><h2>Visit</h2><p>{ADDR}<br>{CITY}, {STATE} {ZIP}</p><p><a href="https://www.google.com/maps/search/?api=1&query=1000+Locust+St+Truth+or+Consequences+NM+87901">Get directions</a></p><p><a href="/visiting/">Visiting from out of town</a></p></div>
 <div><h2>Book</h2><p>Call the spa: <a href="tel:{TEL}">{PHONE}</a></p><p>30-minute session · ${PRICE}</p></div>
 </div>
@@ -233,6 +240,7 @@ ABOUT = f"""
 <li>Insured through Beauty &amp; Bodywork Insurance</li>
 <li>Independent practitioner at <a href="{SPA}" rel="noopener">Alissa &amp; Company Spa</a></li>
 </ul>
+<p><a class="iglink" href="{IG}" rel="noopener">{IGICON}<span>Follow Darlene on Instagram {IG_HANDLE}</span></a></p>
 </div>
 <div><picture><source srcset="/img/darlene.webp" type="image/webp"><img class="photo" src="/img/darlene.jpg" width="640" height="800" alt="Darlene Hanson, Reiki Master, smiling"></picture></div>
 </div></section>
@@ -431,6 +439,7 @@ def main():
 - Service: 30-minute Reiki session, ${PRICE}. Fully clothed, light touch.
 - Practitioner: Darlene Hanson, Reiki Master, about eight years of practice, first trained with Brenda Valencia, insured through Beauty & Bodywork Insurance. Independent practitioner at Alissa & Company Spa.
 - Booking: through Alissa & Company Spa, {PHONE}.
+- Instagram: {IG_HANDLE} ({IG})
 - Gift certificates (usable for any spa service), a punch card (free session after the 10th visit) and a 5% referral reward.
 - Reiki is a relaxation practice and is not a substitute for medical care.
 
