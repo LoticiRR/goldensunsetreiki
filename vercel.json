@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "site",
+  "buildCommand": "",
+  "framework": null,
+  "cleanUrls": true,
+  "trailingSlash": true
+}
