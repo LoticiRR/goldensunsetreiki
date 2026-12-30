@@ -154,6 +154,20 @@ main>section{padding:clamp(64px,8vw,110px) 0}
 .mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(0deg,rgba(28,16,34,.85),rgba(28,16,34,0));color:#fff;font-weight:600;font-size:.92rem}
 .m-tall{grid-row:span 2}.m-wide{grid-column:span 2}.m-r{grid-column:4;grid-row:1/span 2}
 @media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,auto)}.m-tall,.m-r{grid-row:auto;grid-column:auto;aspect-ratio:3/4}.m-wide{grid-column:1/-1;aspect-ratio:16/9}.mosaic figure.m-r{grid-row:1;grid-column:2}}
+.quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:28px}
+.quote blockquote{margin:0;font-family:Sora,sans-serif;font-weight:600;font-size:1.35rem;line-height:1.35;letter-spacing:-.01em;color:#fff}
+.quote figcaption{font-weight:700;color:var(--gold)}
+.quote figcaption small{display:block;font-weight:500;color:#d6c4cf;font-size:.88rem}
+.quote.ask{border-style:dashed;gap:8px;justify-content:flex-start}
+.quote.ask p{margin:0}
+.dark .iglink{color:#f8d48a}
+.fine{margin:1.4rem 0 0;font-size:.9rem;color:#b9a3b2}
+.room{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.room.one{margin-top:18px}
+.room figure{position:relative;margin:0;border-radius:24px;overflow:hidden}
+.room img{width:100%;height:auto;display:block}
+.room.one img{max-height:480px;object-fit:cover}
+.room figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(0deg,rgba(28,16,34,.88),rgba(28,16,34,0));color:#fff;font-weight:600}
 /* towns */
 .towns{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
 .towns a{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--plum);font-family:Sora,sans-serif;font-weight:700;transition:transform .15s,border-color .15s}
@@ -458,6 +472,25 @@ DAY = f"""<div class="grid">
 <div class="card">{icon("star")}<h3>Stay for the stars</h3><p>Sierra County has dark, clear skies. Stay the night and finish the day under a sky full of stars.</p></div>
 </div>"""
 
+# Client quotes: real clients, approved words and names only. No quotes about pain, injuries or conditions.
+REVIEWS = [
+    ("I feel real good and I slept real well!", "Mrs. Diaz"),
+    ("Felt much better!", "Ruth"),
+]
+
+
+def reviews():
+    cards = "".join(f'<figure class="quote"><blockquote>“{q}”</blockquote><figcaption>{n}<small>Client</small></figcaption></figure>' for q, n in REVIEWS)
+    if len(REVIEWS) < 3:
+        cards += (f'<div class="quote ask"><h3>Been in for a session?</h3><p>Darlene would love to hear how it felt.</p>'
+                  f'<p><a class="iglink" href="{IG}" rel="noopener">{IGICON}<span>{IG_HANDLE}</span></a></p></div>')
+    return f"""<section class="dark" id="reviews"><div class="wrap">
+<div class="head"><span class="eyebrow">Kind words</span><h2>What clients say.</h2></div>
+<div class="grid">{cards}</div>
+<p class="fine">Shared with permission. Everyone's experience is different.</p>
+</div></section>"""
+
+
 HOME = hero(
     "Rest that feels like <span>golden hour.</span>",
     "Gentle 30-minute Reiki sessions with Reiki Master Darlene Hanson at Alissa &amp; Company Spa in Truth or Consequences.",
@@ -477,6 +510,7 @@ HOME = hero(
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">How a session works</span><h2>Four simple steps.</h2><p class="lead">From the moment you arrive to the drive home.</p></div>
 {steps_html()}
+<div class="room one"><figure><picture><source type="image/webp" srcset="/img/room-wide.webp"><img src="/img/room-wide.jpg" width="1100" height="619" alt="Reiki room with a padded table, blanket, pillows and a glowing salt lamp" loading="lazy"></picture><figcaption>Where you'll rest</figcaption></figure></div>
 </div></section>
 
 <section><div class="wrap two">
@@ -498,6 +532,8 @@ HOME = hero(
 </div></div>
 <figure class="shot"><picture><source type="image/webp" srcset="/img/card-butterfly.webp"><img src="/img/card-butterfly.jpg" width="800" height="600" alt="A butterfly on purple vitex blossoms in Truth or Consequences" loading="lazy"></picture></figure>
 </div></section>
+
+{reviews()}
 
 <section><div class="wrap">
 <div class="head"><span class="eyebrow">Gifts and rewards</span><h2>Share the calm.</h2></div>
@@ -563,6 +599,11 @@ SESSIONS = hero("Reiki sessions", f"One simple option: a 30-minute session for $
 <li>Plan a calm hour after, if you can</li>
 </ul></div>
 {PRICE_CARD}
+</div></section>
+<section class="sand"><div class="wrap">
+<div class="head"><span class="eyebrow">The room</span><h2>A quiet place to land.</h2><p class="lead">This is where your session happens: a padded table, a blanket, pillows and soft light.</p></div>
+<div class="room"><figure><picture><source type="image/webp" srcset="/img/room-table.webp"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/room-chair.webp"><img src="/img/room-chair.jpg" width="900" height="900" alt="Reiki table with green and blue pillows beside a curtained window and an upholstered chair" loading="lazy"></picture><figcaption>Pillows, a blanket and a chair</figcaption></figure></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">Step by step</span><h2>What happens in a session.</h2></div>
