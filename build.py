@@ -82,7 +82,7 @@ header.site.solid .menu-btn{color:var(--plum);border-color:var(--line)}
 
 /* hero */
 .hero{position:relative;color:#fff;overflow:hidden;background:var(--night);isolation:isolate}
-.hero .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transform-origin:78% 70%;animation:gs-zoom 24s ease-out both}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-2;transform-origin:78% 70%;animation:gs-zoom 24s ease-out both}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,16,34,.82) 0%,rgba(28,16,34,.55) 45%,rgba(28,16,34,.05) 80%),linear-gradient(0deg,rgba(28,16,34,.55),rgba(28,16,34,0) 35%)}
 .hero .wrap{padding-top:150px;padding-bottom:110px;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:center}
 .hero .copy{max-width:640px;display:flex;flex-direction:column}
@@ -110,6 +110,10 @@ main>section{padding:clamp(64px,8vw,110px) 0}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 18px 40px -30px rgba(61,34,64,.35)}
 .card p:last-child{margin:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.shot{margin:0}
+.shot img{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 40px 80px -40px rgba(61,34,64,.6)}
+@media(min-width:860px){.shot img{aspect-ratio:3/4;object-fit:cover;object-position:35% 50%}}
 .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gold-l);color:#b4532f;margin-bottom:16px}
 .icon svg{width:24px;height:24px}
 .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;margin:0;list-style:none}
@@ -246,6 +250,20 @@ SCENE = """<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYM
 <path d="M0 838 C300 820 560 850 860 834 C1160 818 1400 844 1600 828 V900 H0Z" fill="#160c1b"/>
 </svg>"""
 
+PHOTOS = {
+    # key: (large width, object-position, alt)
+    "golden": (1536, "62% 84%", "Golden sunset over distant mountains"),
+    "red": (1600, "55% 70%", "Pink and orange sunset clouds over rooftops and a palm tree"),
+    "plains": (1600, "50% 62%", "Golden grassland and distant mountains under a big sky"),
+}
+
+
+def photo(key):
+    w, pos, alt = PHOTOS[key]
+    return (f'<picture><source type="image/webp" srcset="/img/hero-{key}-800.webp 800w, /img/hero-{key}-{w}.webp {w}w" sizes="100vw">'
+            f'<img class="scene" src="/img/hero-{key}.jpg" alt="{alt}" width="1200" height="900" fetchpriority="high" decoding="async" style="object-position:{pos}"></picture>')
+
+
 SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 ICONS = {
     "moon": SVG + '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
@@ -286,8 +304,8 @@ def schema():
     }
 
 
-def hero(h1, lead, pill="Reiki Master · Truth or Consequences, NM", extra="", page=True):
-    return f"""<section class="hero{' page-hero' if page else ''}">{SCENE}<div class="wrap"><div class="copy">
+def hero(h1, lead, pill="Reiki Master · Truth or Consequences, NM", extra="", page=True, img="red"):
+    return f"""<section class="hero{' page-hero' if page else ''}">{photo(img)}<div class="wrap"><div class="copy">
 <span class="pill"><i></i>{pill}</span>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>{extra}
@@ -311,6 +329,8 @@ def page(path, title, desc, body, extra_ld=None):
     ld = [schema()] + ([extra_ld] if extra_ld else [])
     ldjs = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
     canon = SITE + path
+    m = re.search(r'srcset="(/img/hero-[^"]+)"', body)
+    pre = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{m.group(1)}" imagesizes="100vw" fetchpriority="high">' if m else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -332,6 +352,7 @@ def page(path, title, desc, body, extra_ld=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+{pre}
 <style>{CSS}</style>
 <script src="/site.js?v={VER}" defer></script>
 {ldjs}
@@ -429,7 +450,7 @@ HOME = hero(
     extra=f"""
 <div class="btns">{BOOK_BTN}<a class="btn btn-ghost" href="/sessions/">What to expect</a></div>
 <ul class="trust"><li>$55 · 30 minutes</li><li>Fully clothed</li><li>About 8 years of practice</li><li>Professionally insured</li></ul>""",
-    page=False) + f"""
+    page=False, img="golden") + f"""
 
 <section><div class="wrap two">
 <div><span class="eyebrow">A quiet half hour</span><h2>Nothing to do. Nothing to believe. Just rest.</h2>
@@ -453,14 +474,15 @@ HOME = hero(
 <div class="btns"><a class="btn btn-line" href="/about/">Read Darlene's story</a></div></div>
 </div></section>
 
-<section class="sand"><div class="wrap">
-<div class="head"><span class="eyebrow">Why people come in</span><h2>A break that's just for you.</h2></div>
-<div class="grid">
+<section class="sand"><div class="wrap two">
+<div><div class="head" style="margin-bottom:1.6rem"><span class="eyebrow">Why people come in</span><h2>A break that's just for you.</h2></div>
+<div class="grid g2">
 <div class="card">{icon("moon")}<h3>To unwind</h3><p>A quiet break from a busy week, a long drive or a stressful season.</p></div>
 <div class="card">{icon("feather")}<h3>To rest deeply</h3><p>Many people say they feel calmer and more settled afterward.</p></div>
 <div class="card">{icon("wave")}<h3>Alongside a soak</h3><p>Pair a session with T or C's hot springs for a full day of rest.</p></div>
 <div class="card">{icon("heart")}<h3>As a gift to yourself</h3><p>Thirty minutes where nobody needs anything from you.</p></div>
-</div>
+</div></div>
+<figure class="shot"><picture><source type="image/webp" srcset="/img/card-butterfly.webp"><img src="/img/card-butterfly.jpg" width="800" height="600" alt="A butterfly resting on purple vitex blossoms" loading="lazy"></picture></figure>
 </div></section>
 
 <section><div class="wrap">
@@ -482,7 +504,7 @@ HOME = hero(
 {cta()}
 """
 
-ABOUT = hero("About Darlene Hanson", "Reiki Master · about eight years of practice · Truth or Consequences, New Mexico.", pill="Meet your practitioner") + f"""
+ABOUT = hero("About Darlene Hanson", "Reiki Master · about eight years of practice · Truth or Consequences, New Mexico.", pill="Meet your practitioner", img="golden") + f"""
 <section><div class="wrap two top">
 <div>
 <span class="eyebrow">Eight years of Reiki</span><h2>How Reiki found her</h2>
@@ -574,7 +596,7 @@ def city_page(c):
     facts = "".join(f'<li><span class="num">{i:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(c["facts"], 1))
     others = " · ".join(f'<a href="/visiting/{o["slug"]}/">{o["name"]}</a>' for o in CITIES if o is not c)
     miles = c["miles"][0].upper() + c["miles"][1:]
-    return hero(f"Reiki for {c['name']} visitors", c["intro"], pill=f"{miles} · {c['time']}") + f"""
+    return hero(f"Reiki for {c['name']} visitors", c["intro"], pill=f"{miles} · {c['time']}", img="plains") + f"""
 <section><div class="wrap two">
 <div><span class="eyebrow">The drive</span><h2>Getting to T or C from {c["name"]}</h2>
 <p class="lead"><strong>{miles}, {c["time"]}.</strong> {c["route"]}</p>
@@ -595,7 +617,7 @@ def city_page(c):
 
 
 def visiting_hub():
-    return hero("Coming from out of town?", "Plenty of Darlene's clients drive in for a Reiki session and a hot springs soak. Here's how to get here from around New Mexico.", pill="Visitor guides") + f"""
+    return hero("Coming from out of town?", "Plenty of Darlene's clients drive in for a Reiki session and a hot springs soak. Here's how to get here from around New Mexico.", pill="Visitor guides", img="plains") + f"""
 <section><div class="wrap">
 <div class="head"><span class="eyebrow">Pick your town</span><h2>Drive times to T or C</h2></div>
 {towns()}

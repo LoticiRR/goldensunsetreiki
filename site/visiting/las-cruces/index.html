@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-plains-800.webp 800w, /img/hero-plains-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <style>
 /* VOICE calm, warm, unhurried. IDEA golden hour over the T or C mesas.
    PICTURE layered sunset scene. COLOUR night plum, ember, gold. TYPE Sora + Plus Jakarta Sans. */
@@ -73,7 +74,7 @@ header.site.solid .menu-btn{color:var(--plum);border-color:var(--line)}
 
 /* hero */
 .hero{position:relative;color:#fff;overflow:hidden;background:var(--night);isolation:isolate}
-.hero .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transform-origin:78% 70%;animation:gs-zoom 24s ease-out both}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-2;transform-origin:78% 70%;animation:gs-zoom 24s ease-out both}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,16,34,.82) 0%,rgba(28,16,34,.55) 45%,rgba(28,16,34,.05) 80%),linear-gradient(0deg,rgba(28,16,34,.55),rgba(28,16,34,0) 35%)}
 .hero .wrap{padding-top:150px;padding-bottom:110px;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:center}
 .hero .copy{max-width:640px;display:flex;flex-direction:column}
@@ -101,6 +102,10 @@ main>section{padding:clamp(64px,8vw,110px) 0}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 18px 40px -30px rgba(61,34,64,.35)}
 .card p:last-child{margin:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.shot{margin:0}
+.shot img{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 40px 80px -40px rgba(61,34,64,.6)}
+@media(min-width:860px){.shot img{aspect-ratio:3/4;object-fit:cover;object-position:35% 50%}}
 .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gold-l);color:#b4532f;margin-bottom:16px}
 .icon svg{width:24px;height:24px}
 .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;margin:0;list-style:none}
@@ -220,26 +225,7 @@ dialog.menu nav a{color:#fff;text-decoration:none;font-family:Sora,sans-serif;fo
 <div class="nav"><nav aria-label="Main"><ul><li><a href="/sessions/">Sessions</a></li><li><a href="/about/">About Darlene</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/visiting/">Visiting</a></li><li><a href="/book/">Book</a></li></ul></nav><a class="btn btn-gold btn-sm" href="tel:+15757403470">(575) 740-3470</a></div>
 </div></header>
 <main id="main">
-<section class="hero page-hero"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1022"/><stop offset=".32" stop-color="#4a2350"/><stop offset=".55" stop-color="#9c4458"/><stop offset=".72" stop-color="#e2774a"/><stop offset=".86" stop-color="#f6b54a"/><stop offset="1" stop-color="#fbd77c"/></linearGradient>
-<radialGradient id="glow" cx="1250" cy="610" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff2c4" stop-opacity=".95"/><stop offset=".18" stop-color="#ffd36e" stop-opacity=".75"/><stop offset=".5" stop-color="#f39a4c" stop-opacity=".25"/><stop offset="1" stop-color="#f39a4c" stop-opacity="0"/></radialGradient>
-<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3456"/><stop offset="1" stop-color="#5a2648"/></linearGradient>
-<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1f42"/><stop offset="1" stop-color="#321636"/></linearGradient>
-<linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1430"/><stop offset="1" stop-color="#1c1022"/></linearGradient>
-<linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6b54a" stop-opacity="0"/><stop offset=".55" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#f6b54a" stop-opacity=".1"/></linearGradient>
-</defs>
-<rect width="1600" height="900" fill="url(#sky)"/>
-<g fill="#fff" opacity=".55"><circle cx="120" cy="70" r="1.4"/><circle cx="260" cy="140" r="1"/><circle cx="420" cy="60" r="1.6"/><circle cx="560" cy="180" r="1"/><circle cx="690" cy="90" r="1.2"/><circle cx="840" cy="40" r="1"/><circle cx="980" cy="120" r="1.3"/><circle cx="1180" cy="70" r="1"/><circle cx="1330" cy="150" r="1.5"/><circle cx="1490" cy="60" r="1"/><circle cx="350" cy="250" r=".9"/><circle cx="760" cy="260" r=".9"/><circle cx="1450" cy="250" r=".9"/></g>
-<rect width="1600" height="900" fill="url(#glow)"/>
-<circle cx="1250" cy="610" r="92" fill="#fff0bd"/>
-<g fill="none" stroke="#ffe3a0" stroke-linecap="round" opacity=".32"><path d="M760 360c140-28 260-30 420-6" stroke-width="3"/><path d="M880 410c110-18 200-16 330 2" stroke-width="2"/><path d="M1260 330c90-14 170-10 260 8" stroke-width="2.5"/></g>
-<path d="M0 640 L90 600 L180 612 L260 560 L330 566 L380 530 L470 528 L520 560 L610 572 L700 548 L780 560 L860 590 L960 600 L1040 618 L1120 646 L1200 640 L1290 616 L1380 628 L1480 602 L1600 618 V900 H0Z" fill="url(#m1)" opacity=".94"/>
-<path d="M0 700 L120 676 L210 690 L300 660 L420 668 L520 636 L560 610 C600 590 660 586 700 606 C740 620 770 650 800 664 L900 676 L1000 690 L1120 682 L1240 700 L1360 672 L1460 682 L1600 664 V900 H0Z" fill="url(#m2)"/>
-<path d="M0 780 L160 760 L320 772 L480 748 L640 770 L820 756 L1000 776 L1180 760 L1360 778 L1600 758 V900 H0Z" fill="url(#m3)"/>
-<path d="M560 742 C760 726 980 730 1600 712 L1600 724 C1000 744 760 742 560 752Z" fill="url(#river)"/>
-<path d="M0 838 C300 820 560 850 860 834 C1160 818 1400 844 1600 828 V900 H0Z" fill="#160c1b"/>
-</svg><div class="wrap"><div class="copy">
+<section class="hero page-hero"><picture><source type="image/webp" srcset="/img/hero-plains-800.webp 800w, /img/hero-plains-1600.webp 1600w" sizes="100vw"><img class="scene" src="/img/hero-plains.jpg" alt="Golden grassland and distant mountains under a big sky" width="1200" height="900" fetchpriority="high" decoding="async" style="object-position:50% 62%"></picture><div class="wrap"><div class="copy">
 <span class="pill"><i></i>About 75 miles · about 1 hour 15 minutes</span>
 <h1>Reiki for Las Cruces visitors</h1>
 <p class="lead">Las Cruces is T or C's nearest big neighbor, and the closest drive on this list. It's an easy morning up I-25 for a Reiki session and a hot springs soak.</p>
