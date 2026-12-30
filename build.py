@@ -51,7 +51,7 @@ a[href^="tel:"]{white-space:nowrap}
 .lead{font-size:1.15rem;color:var(--muted);max-width:40rem}
 
 /* header */
-header.site{position:fixed;inset:0 0 auto;z-index:50;background-image:linear-gradient(180deg,rgba(28,16,34,.55),rgba(28,16,34,0));transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.site{position:fixed;inset:0 0 auto;z-index:50;background-image:linear-gradient(180deg,rgba(28,16,34,.55),rgba(28,16,34,0));background-origin:border-box;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
 .brand svg{width:40px;height:40px;flex:none}
