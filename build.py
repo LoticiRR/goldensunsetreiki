@@ -252,9 +252,9 @@ SCENE = """<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYM
 
 PHOTOS = {
     # key: (large width, object-position, alt)
-    "golden": (1536, "62% 84%", "Golden sunset over distant mountains"),
-    "red": (1600, "55% 70%", "Pink and orange sunset clouds over rooftops and a palm tree"),
-    "plains": (1600, "50% 62%", "Golden grassland and distant mountains under a big sky"),
+    "golden": (1536, "62% 84%", "Golden sunset over the mountains in Truth or Consequences, New Mexico"),
+    "red": (1600, "55% 70%", "Pink and orange sunset over rooftops and a palm tree in Truth or Consequences"),
+    "plains": (1600, "50% 62%", "Golden grassland and distant mountains under a big sky near Truth or Consequences"),
 }
 
 
@@ -482,7 +482,7 @@ HOME = hero(
 <div class="card">{icon("wave")}<h3>Alongside a soak</h3><p>Pair a session with T or C's hot springs for a full day of rest.</p></div>
 <div class="card">{icon("heart")}<h3>As a gift to yourself</h3><p>Thirty minutes where nobody needs anything from you.</p></div>
 </div></div>
-<figure class="shot"><picture><source type="image/webp" srcset="/img/card-butterfly.webp"><img src="/img/card-butterfly.jpg" width="800" height="600" alt="A butterfly resting on purple vitex blossoms" loading="lazy"></picture></figure>
+<figure class="shot"><picture><source type="image/webp" srcset="/img/card-butterfly.webp"><img src="/img/card-butterfly.jpg" width="800" height="600" alt="A butterfly on purple vitex blossoms in Truth or Consequences" loading="lazy"></picture></figure>
 </div></section>
 
 <section><div class="wrap">
