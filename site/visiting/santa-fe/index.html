@@ -139,6 +139,13 @@ main>section{padding:clamp(64px,8vw,110px) 0}
 .gift.hl h3{color:var(--gold)}
 .gift.hl .icon{background:rgba(245,189,69,.16);color:var(--gold)}
 
+.mosaic{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,230px))}
+.mosaic figure{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#2a1830}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(0deg,rgba(28,16,34,.85),rgba(28,16,34,0));color:#fff;font-weight:600;font-size:.92rem}
+.m-tall{grid-row:span 2}.m-wide{grid-column:span 2}.m-r{grid-column:4;grid-row:1/span 2}
+@media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,auto)}.m-tall,.m-r{grid-row:auto;grid-column:auto;aspect-ratio:3/4}.m-wide{grid-column:1/-1;aspect-ratio:16/9}.mosaic figure.m-r{grid-row:1;grid-column:2}}
 /* towns */
 .towns{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
 .towns a{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--plum);font-family:Sora,sans-serif;font-weight:700;transition:transform .15s,border-color .15s}

@@ -147,6 +147,13 @@ main>section{padding:clamp(64px,8vw,110px) 0}
 .gift.hl h3{color:var(--gold)}
 .gift.hl .icon{background:rgba(245,189,69,.16);color:var(--gold)}
 
+.mosaic{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,230px))}
+.mosaic figure{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#2a1830}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(0deg,rgba(28,16,34,.85),rgba(28,16,34,0));color:#fff;font-weight:600;font-size:.92rem}
+.m-tall{grid-row:span 2}.m-wide{grid-column:span 2}.m-r{grid-column:4;grid-row:1/span 2}
+@media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,auto)}.m-tall,.m-r{grid-row:auto;grid-column:auto;aspect-ratio:3/4}.m-wide{grid-column:1/-1;aspect-ratio:16/9}.mosaic figure.m-r{grid-row:1;grid-column:2}}
 /* towns */
 .towns{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
 .towns a{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--plum);font-family:Sora,sans-serif;font-weight:700;transition:transform .15s,border-color .15s}
@@ -254,6 +261,7 @@ PHOTOS = {
     # key: (large width, object-position, alt)
     "golden": (1536, "62% 84%", "Golden sunset over the mountains in Truth or Consequences, New Mexico"),
     "red": (1600, "55% 70%", "Pink and orange sunset over rooftops and a palm tree in Truth or Consequences"),
+    "sundog": (1600, "70% 50%", "The sun and a sun dog in a wispy sky over Truth or Consequences"),
     "plains": (1600, "50% 62%", "Golden grassland and distant mountains under a big sky near Truth or Consequences"),
 }
 
@@ -490,6 +498,16 @@ HOME = hero(
 {GIFTS}
 </div></section>
 
+<section class="dark"><div class="wrap">
+<div class="head"><span class="eyebrow">Around Truth or Consequences</span><h2>Desert color, close to home.</h2><p class="lead">Blooms, big skies and open country, all photographed in and around T or C.</p></div>
+<div class="mosaic">
+<figure class="m-tall"><picture><source type="image/webp" srcset="/img/gal-claret.webp"><img src="/img/gal-claret.jpg" width="600" height="800" alt="Claret cup cactus in bloom in Truth or Consequences" loading="lazy"></picture><figcaption>Claret cup cactus in bloom</figcaption></figure>
+<figure class="m-wide"><picture><source type="image/webp" srcset="/img/gal-sundog.webp"><img src="/img/gal-sundog.jpg" width="1000" height="560" alt="The sun and a sun dog in a wispy sky over Truth or Consequences" loading="lazy"></picture><figcaption>A sun dog beside the sun</figcaption></figure>
+<figure class="m-wide"><picture><source type="image/webp" srcset="/img/hero-plains-800.webp"><img src="/img/hero-plains.jpg" width="800" height="600" alt="Golden grassland and distant mountains under a big sky near Truth or Consequences" loading="lazy"></picture><figcaption>Open country outside town</figcaption></figure>
+<figure class="m-tall m-r"><picture><source type="image/webp" srcset="/img/gal-cholla.webp"><img src="/img/gal-cholla.jpg" width="600" height="800" alt="Cholla cactus blooming against an adobe-colored block wall in Truth or Consequences" loading="lazy"></picture><figcaption>Cholla in bloom</figcaption></figure>
+</div>
+</div></section>
+
 <section class="sand"><div class="wrap">
 <div class="head"><span class="eyebrow">Visiting T or C?</span><h2>Make a day of rest.</h2><p class="lead">Plenty of clients drive in for a session and a hot springs soak. Pick your town for the drive and local tips.</p></div>
 {towns()}
@@ -558,7 +576,7 @@ SESSIONS = hero("Reiki sessions", f"One simple option: a 30-minute session for $
 def faq_page():
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).replace("&amp;", "&")}} for q, a in FAQS]}
-    body = hero("Reiki questions", "Common questions from first-time clients, answered plainly.", pill="FAQ") + f"""
+    body = hero("Reiki questions", "Common questions from first-time clients, answered plainly.", pill="FAQ", img="sundog") + f"""
 <section><div class="wrap">{faq_list(FAQS)}</div></section>
 {cta("Still have a question?", "Call the spa and they'll help you out.")}
 """
