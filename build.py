@@ -331,6 +331,11 @@ def cta(title="Ready to rest?", text="Call Alissa &amp; Company Spa and ask for 
 </div></section>"""
 
 
+# Vercel Web Analytics (enabled on the project Dec 30, 2026; billed against the Pro plan's included credit)
+ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>'
+             '<script defer src="/_vercel/insights/script.js"></script>')
+
+
 def page(path, title, desc, body, extra_ld=None):
     navs = "".join(
         f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAV)
@@ -363,6 +368,7 @@ def page(path, title, desc, body, extra_ld=None):
 {pre}
 <style>{CSS}</style>
 <script src="/site.js?v={VER}" defer></script>
+{ANALYTICS}
 {ldjs}
 </head>
 <body>
