@@ -3,8 +3,8 @@
   "short_name": "Sunset Reiki",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1c1022",
-  "theme_color": "#1c1022",
+  "background_color": "#2c1d4f",
+  "theme_color": "#2c1d4f",
   "icons": [
     {
       "src": "/icon-192.png",
