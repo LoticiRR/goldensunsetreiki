@@ -1,7 +1,16 @@
-/* Header turns solid on scroll + full-screen phone menu (one copy for every page). */
+/* Header turns solid on scroll, back arrow, swipe rows + full-screen phone menu (one copy for every page). */
 (function(){
   var h=document.querySelector('header.site');
   if(h){var f=function(){h.classList.toggle('solid',window.scrollY>40)};f();window.addEventListener('scroll',f,{passive:true});}
+  var k=document.querySelector('.back-btn');
+  if(k)k.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    var r=document.referrer;
+    if(r&&r.indexOf(location.origin+'/')===0&&r!==location.href&&history.length>1){e.preventDefault();history.back();}
+  });
+  var rows=document.querySelectorAll('.swipe');
+  var fit=function(){rows.forEach(function(w){if(w.scrollWidth>w.clientWidth+4)w.tabIndex=0;else w.removeAttribute('tabindex');});};
+  fit();window.addEventListener('resize',fit);
   var bar=document.querySelector('header .nav');
   if(!bar||typeof HTMLDialogElement==='undefined')return;
   var links=[['Home','/'],['Sessions','/sessions/'],['About Darlene','/about/'],['FAQ','/faq/'],['Visiting T or C','/visiting/'],['Book','/book/']];

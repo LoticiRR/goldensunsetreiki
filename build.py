@@ -21,7 +21,7 @@ STATE = "NM"
 ZIP = "87901"
 PRICE = "55"
 MAP = "https://www.google.com/maps/search/?api=1&amp;query=1000+Locust+St+Truth+or+Consequences+NM+87901"
-VER = "20261230"
+VER = "20261231"
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "site"
 
@@ -64,6 +64,10 @@ header.site.solid .brand{color:var(--plum)}
 header.site.solid .nav ul a{color:var(--muted)}
 header.site.solid .nav ul a:hover,header.site.solid .nav ul a[aria-current=page]{color:var(--plum)}
 header.site.solid .menu-btn{color:var(--plum);border-color:var(--line)}
+.menu-btn,.back-btn,.call-btn{flex:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;color:#fff}
+.call-btn{border:1.5px solid rgba(255,255,255,.55)}
+.back-btn:hover,.call-btn:hover{color:inherit}
+header.site.solid .back-btn,header.site.solid .call-btn{color:var(--plum);border-color:var(--line)}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;align-items:center;justify-content:center;cursor:pointer}
 
 /* buttons */
@@ -209,7 +213,7 @@ footer a{color:#f8d48a}
 footer .brand{color:#fff;margin-bottom:.8rem}
 .legal{border-top:1px solid rgba(255,255,255,.1);padding:20px max(4vw,18px) 24px;text-align:center;font-size:.85rem;color:#b9a3b2}
 .legal a{color:#f8d48a}
-.mbar{display:none}
+.tabs,.back-btn,.call-btn{display:none}
 
 /* phone menu */
 dialog.menu{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:20px max(5vw,18px) 32px;background:var(--night);color:#fff}
@@ -224,9 +228,24 @@ dialog.menu nav a{color:#fff;text-decoration:none;font-family:Sora,sans-serif;fo
 @media(max-width:900px){
  .nav ul,.nav>.btn{display:none}
  .menu-btn{display:inline-flex}
- .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 4% calc(10px + env(safe-area-inset-bottom));background:rgba(252,248,242,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
- .mbar .btn{padding:12px}
- body{padding-bottom:76px}
+ .call-btn{display:inline-flex;text-decoration:none}
+ .nav{gap:8px}
+ .menu-btn{width:44px;height:44px}
+ .back-btn{display:inline-flex;margin-right:-4px}
+ .inner .site .brand svg{display:none}
+ .site .brand{margin-right:auto;font-size:1.05rem;line-height:1.12}
+ header.site .wrap{gap:12px;height:66px}
+ .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;padding:7px max(6px,calc(50vw - 280px)) calc(7px + env(safe-area-inset-bottom));background:rgba(252,248,242,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:1px 0;text-decoration:none;color:var(--muted);font-size:.75rem;line-height:1.3;font-weight:600;-webkit-tap-highlight-color:transparent}
+ .tabs i{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .2s,transform .12s}
+ .tabs a:active i{transform:scale(.92)}
+ .tabs svg{width:22px;height:22px}
+ .tabs a[aria-current]{color:var(--plum);font-weight:700}
+ .tabs a[aria-current] i{background:#f4dfc4}
+ .tabs .t-book{color:var(--plum);font-weight:700}
+ .tabs .t-book i{background:var(--gold);color:var(--night)}
+ .tabs .t-book[aria-current] i{background:var(--plum);color:var(--gold)}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 @media(max-width:600px){
  body{font-size:16px}
@@ -236,6 +255,51 @@ dialog.menu nav a{color:#fff;text-decoration:none;font-family:Sora,sans-serif;fo
  .portrait .badge{left:12px}
  .price{padding:26px}
 }
+
+/* phones: swipe rows and compact lists */
+@media(max-width:700px){
+ main>section{padding:56px 0}
+ main>section.hero{padding:0}
+ .hero .wrap{padding-top:clamp(84px,14vh,132px);padding-bottom:56px;min-height:0}
+ .pill{font-size:clamp(.76rem,3.35vw,.9rem);padding:6px 13px;margin-bottom:1rem}
+ .page-hero .wrap{padding-top:104px;padding-bottom:40px}
+ .hero .btns{gap:10px;margin-top:1.1rem}
+ .trust{gap:8px;margin-top:1.2rem}
+ .trust li{padding:6px 12px;font-size:.85rem}
+ .head{margin-bottom:1.6rem}
+ .swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*max(4vw,18px));padding:4px max(4vw,18px) 10px;scroll-padding-inline:max(4vw,18px);scrollbar-width:none}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>*{flex:0 0 80%;scroll-snap-align:start}
+ .swipe .card,.swipe>li{padding:22px}
+ .swipe.room>*{flex-basis:86%}
+ .swipe.mosaic{height:334px}
+ .swipe.mosaic figure{height:320px;aspect-ratio:auto}
+ .swipe.mosaic .m-tall{flex-basis:64%}
+ .swipe.mosaic .m-wide{flex-basis:84%}
+ .swipe.towns{flex-wrap:nowrap}
+ .swipe.towns>li{flex-basis:auto;padding:0}
+ .swipe.towns a{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 20px;white-space:nowrap}
+ .towns.rows{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+ .towns.rows li+li{border-top:1px solid var(--line)}
+ .towns.rows a{border:0;border-radius:0;padding:17px 18px}
+ .towns.rows a:hover{transform:none}
+ .towns.rows small{margin-left:auto}
+ .towns.rows a:after{content:"";flex:none;width:8px;height:8px;border:solid var(--ember);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ header.site{view-transition-name:gs-head}
+ .tabs{view-transition-name:gs-tabs}
+ ::view-transition-group(gs-head),::view-transition-group(gs-tabs){z-index:2}
+ ::view-transition-old(root){animation:gs-out .18s ease-in both}
+ ::view-transition-new(root){animation:gs-in .28s ease-out both}
+ html:active-view-transition-type(back)::view-transition-old(root){animation-name:gs-out-b}
+ html:active-view-transition-type(back)::view-transition-new(root){animation-name:gs-in-b}
+}
+@keyframes gs-out{to{opacity:0;transform:translateX(-24px)}}
+@keyframes gs-in{from{opacity:0;transform:translateX(36px)}}
+@keyframes gs-out-b{to{opacity:0;transform:translateX(24px)}}
+@keyframes gs-in-b{from{opacity:0;transform:translateX(-36px)}}
 
 /* fade in where supported; content is always visible otherwise */
 @keyframes gs-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -350,12 +414,42 @@ ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]
              '<script defer src="/_vercel/insights/script.js"></script>')
 
 
+def _ti(d):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+
+
+BACK_I = _ti('<path d="M15 5l-7 7 7 7"/>').replace("<svg ", '<svg width="26" height="26" ')
+CALL_I = _ti('<path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>').replace("<svg ", '<svg width="21" height="21" ')
+# Phone tab bar (900px and under): (path, label, icon)
+TABS = [
+    ("/", "Home", _ti('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>')),
+    ("/sessions/", "Sessions", _ti('<path d="M12 19c-3-2-4.200-4.600-4.200-7S9.500 6.500 12 4.500c2.500 2 4.200 5.100 4.200 7.500S15 17 12 19z"/><path d="M7.700 10.200C6 9.300 4.300 9 2.800 9.200c.2 5.500 4 9.300 9.200 9.800 5.200-.5 9-4.300 9.200-9.800-1.500-.2-3.200.1-4.900 1"/>')),
+    ("/about/", "About", _ti('<circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-3.800 3.700-6 7.500-6s6.700 2.200 7.500 6"/>')),
+    ("/visiting/", "Visit", _ti('<path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>')),
+    ("/book/", "Book", _ti('<rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M9 15l2.200 2 3.800-3.800"/>')),
+]
+
+
+def tabs_html(path):
+    out = ""
+    for h, t, ic in TABS:
+        cur = ' aria-current="page"' if h == path else ' aria-current="true"' if h != "/" and path.startswith(h) else ""
+        out += f'<a href="{h}"{" class=t-book" if t == "Book" else ""}{cur}><i>{ic}</i>{t}</a>'
+    return f'<nav class="tabs" aria-label="Tabs">{out}</nav>'
+
+
+# Going back slides the other way
+REVEAL = '<script>addEventListener("pagereveal",function(e){var a=window.navigation&&navigation.activation;if(e.viewTransition&&e.viewTransition.types&&a&&a.navigationType=="traverse"&&a.from&&a.entry.index<a.from.index)e.viewTransition.types.add("back")});</script>'
+
+
 def page(path, title, desc, body, extra_ld=None):
     navs = "".join(
         f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAV)
     ld = [schema()] + ([extra_ld] if extra_ld else [])
     ldjs = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
     canon = SITE + path
+    body_cls = "" if path == "/" else ' class="inner"'
+    back = "" if path == "/" else f'<a class="back-btn" href="{"/visiting/" if path.startswith("/visiting/") and path != "/visiting/" else "/"}" aria-label="Back">{BACK_I}</a>'
     m = re.search(r'srcset="(/img/hero-[^"]+)"', body)
     pre = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{m.group(1)}" imagesizes="100vw" fetchpriority="high">' if m else ""
     return f"""<!doctype html>
@@ -381,15 +475,16 @@ def page(path, title, desc, body, extra_ld=None):
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
 {pre}
 <style>{CSS}</style>
+{REVEAL}
 <script src="/site.js?v={VER}" defer></script>
 {ANALYTICS}
 {ldjs}
 </head>
-<body>
+<body{body_cls}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="/">{LOGO}<span>{NAME}</span></a>
-<div class="nav"><nav aria-label="Main"><ul>{navs}</ul></nav><a class="btn btn-gold btn-sm" href="tel:{TEL}">{PHONE}</a></div>
+{back}<a class="brand" href="/">{LOGO}<span>{NAME}</span></a>
+<div class="nav"><nav aria-label="Main"><ul>{navs}</ul></nav><a class="btn btn-gold btn-sm" href="tel:{TEL}">{PHONE}</a><a class="call-btn" href="tel:{TEL}" aria-label="Call to book {PHONE}">{CALL_I}</a></div>
 </div></header>
 <main id="main">
 {body}
@@ -403,13 +498,13 @@ def page(path, title, desc, body, extra_ld=None):
 </div>
 <div class="legal">Reiki is a relaxation practice. It does not diagnose or treat any medical condition and is not a substitute for medical care. · &copy; 2026 {NAME} · Website by <a href="https://loticdigital.tech/">Lotic Digital</a></div>
 </footer>
-<div class="mbar"><a class="btn btn-dark" href="tel:{TEL}">Call to book</a><a class="btn btn-gold" href="{MAP}" rel="noopener">Directions</a></div>
+{tabs_html(path)}
 </body>
 </html>
 """
 
 
-GIFTS = f"""<div class="grid">
+GIFTS = f"""<div class="grid swipe">
 <div class="card">{icon("gift")}<h3>Gift certificates</h3><p>Give someone a quiet half hour. Certificates are sold through Alissa &amp; Company Spa and can be used for Reiki with Darlene or any other service at the spa.</p></div>
 <div class="card gift hl">{icon("punch")}<h3>Punch card</h3><p>Every session earns a punch. After your 10th visit, your next session is free.</p></div>
 <div class="card">{icon("friends")}<h3>Referral rewards</h3><p>Send a friend Darlene's way and earn a 5% referral reward.</p></div>
@@ -424,8 +519,8 @@ STEPS = [
 ]
 
 
-def steps_html():
-    return '<ol class="steps">' + "".join(
+def steps_html(cls=""):
+    return f'<ol class="steps{cls}">' + "".join(
         f'<li><span class="num">{i:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS, 1)) + "</ol>"
 
 
@@ -461,12 +556,12 @@ def faq_list(items):
 from cities import CITIES
 
 
-def towns():
-    return '<ul class="towns">' + "".join(
+def towns(cls="swipe"):
+    return f'<ul class="towns {cls}">' + "".join(
         f'<li><a href="/visiting/{c["slug"]}/"><i></i>{c["name"]} <small>{c["time"].replace("about ", "~")}</small></a></li>' for c in CITIES) + "</ul>"
 
 
-DAY = f"""<div class="grid">
+DAY = f"""<div class="grid swipe">
 <div class="card">{icon("spring")}<h3>Soak in the hot springs</h3><p>T or C sits on natural geothermal hot springs, and the historic bathhouse district is a short walk from the spa. A soak before or after Reiki makes a perfect pair.</p></div>
 <div class="card">{icon("lake")}<h3>Visit Elephant Butte Lake</h3><p>Elephant Butte Lake State Park, just north of town, is home to New Mexico's largest lake. Walk the shore or catch the sunset over the water.</p></div>
 <div class="card">{icon("star")}<h3>Stay for the stars</h3><p>Sierra County has dark, clear skies. Stay the night and finish the day under a sky full of stars.</p></div>
@@ -486,7 +581,7 @@ def reviews():
                   f'<p><a class="iglink" href="{IG}" rel="noopener">{IGICON}<span>{IG_HANDLE}</span></a></p></div>')
     return f"""<section class="dark" id="reviews"><div class="wrap">
 <div class="head"><span class="eyebrow">Kind words</span><h2>What clients say.</h2></div>
-<div class="grid">{cards}</div>
+<div class="grid swipe">{cards}</div>
 <p class="fine">Shared with permission. Everyone's experience is different.</p>
 </div></section>"""
 
@@ -509,7 +604,7 @@ HOME = hero(
 
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">How a session works</span><h2>Four simple steps.</h2><p class="lead">From the moment you arrive to the drive home.</p></div>
-{steps_html()}
+{steps_html(" swipe")}
 <div class="room one"><figure><picture><source type="image/webp" srcset="/img/room-wide.webp"><img src="/img/room-wide.jpg" width="1100" height="619" alt="Reiki room with a padded table, blanket, pillows and a glowing salt lamp" loading="lazy"></picture><figcaption>Where you'll rest</figcaption></figure></div>
 </div></section>
 
@@ -524,7 +619,7 @@ HOME = hero(
 
 <section class="sand"><div class="wrap two">
 <div><div class="head" style="margin-bottom:1.6rem"><span class="eyebrow">Why people come in</span><h2>A break that's just for you.</h2></div>
-<div class="grid g2">
+<div class="grid g2 swipe">
 <div class="card">{icon("moon")}<h3>To unwind</h3><p>A quiet break from a busy week, a long drive or a stressful season.</p></div>
 <div class="card">{icon("feather")}<h3>To rest deeply</h3><p>Many people say they feel calmer and more settled afterward.</p></div>
 <div class="card">{icon("wave")}<h3>Alongside a soak</h3><p>Pair a session with T or C's hot springs for a full day of rest.</p></div>
@@ -542,7 +637,7 @@ HOME = hero(
 
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">Around Truth or Consequences</span><h2>Desert color, close to home.</h2><p class="lead">Blooms, big skies and open country, all photographed in and around T or C.</p></div>
-<div class="mosaic">
+<div class="mosaic swipe">
 <figure class="m-tall"><picture><source type="image/webp" srcset="/img/gal-claret.webp"><img src="/img/gal-claret.jpg" width="600" height="800" alt="Claret cup cactus in bloom in Truth or Consequences" loading="lazy"></picture><figcaption>Claret cup cactus in bloom</figcaption></figure>
 <figure class="m-wide"><picture><source type="image/webp" srcset="/img/gal-sundog.webp"><img src="/img/gal-sundog.jpg" width="1000" height="560" alt="The sun and a sun dog in a wispy sky over Truth or Consequences" loading="lazy"></picture><figcaption>A sun dog beside the sun</figcaption></figure>
 <figure class="m-wide"><picture><source type="image/webp" srcset="/img/hero-plains-800.webp"><img src="/img/hero-plains.jpg" width="800" height="600" alt="Golden grassland and distant mountains under a big sky near Truth or Consequences" loading="lazy"></picture><figcaption>Open country outside town</figcaption></figure>
@@ -602,7 +697,7 @@ SESSIONS = hero("Reiki sessions", f"One simple option: a 30-minute session for $
 </div></section>
 <section class="sand"><div class="wrap">
 <div class="head"><span class="eyebrow">The room</span><h2>A quiet place to land.</h2><p class="lead">This is where your session happens: a padded table, a blanket, pillows and soft light.</p></div>
-<div class="room"><figure><picture><source type="image/webp" srcset="/img/room-table.webp"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
+<div class="room swipe"><figure><picture><source type="image/webp" srcset="/img/room-table.webp"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
 <figure><picture><source type="image/webp" srcset="/img/room-chair.webp"><img src="/img/room-chair.jpg" width="900" height="900" alt="Reiki table with green and blue pillows beside a curtained window and an upholstered chair" loading="lazy"></picture><figcaption>Pillows, a blanket and a chair</figcaption></figure></div>
 </div></section>
 <section class="dark"><div class="wrap">
@@ -670,7 +765,7 @@ def city_page(c):
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">Hometown pride</span><h2>A few things we love about {c["name"]}</h2></div>
-<ol class="steps five">{facts}</ol>
+<ol class="steps five swipe">{facts}</ol>
 </div></section>
 <section><div class="wrap">
 <div class="head"><span class="eyebrow">While you're here</span><h2>Make a day of it in T or C</h2></div>
@@ -685,7 +780,7 @@ def visiting_hub():
     return hero("Coming from out of town?", "Plenty of Darlene's clients drive in for a Reiki session and a hot springs soak. Here's how to get here from around New Mexico.", pill="Visitor guides", img="plains") + f"""
 <section><div class="wrap">
 <div class="head"><span class="eyebrow">Pick your town</span><h2>Drive times to T or C</h2></div>
-{towns()}
+{towns("rows")}
 </div></section>
 <section class="sand"><div class="wrap two">
 <div><span class="eyebrow">About the town</span><h2>About Truth or Consequences</h2>
@@ -698,10 +793,19 @@ def visiting_hub():
 """
 
 
-SITE_JS = """/* Header turns solid on scroll + full-screen phone menu (one copy for every page). */
+SITE_JS = """/* Header turns solid on scroll, back arrow, swipe rows + full-screen phone menu (one copy for every page). */
 (function(){
   var h=document.querySelector('header.site');
   if(h){var f=function(){h.classList.toggle('solid',window.scrollY>40)};f();window.addEventListener('scroll',f,{passive:true});}
+  var k=document.querySelector('.back-btn');
+  if(k)k.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    var r=document.referrer;
+    if(r&&r.indexOf(location.origin+'/')===0&&r!==location.href&&history.length>1){e.preventDefault();history.back();}
+  });
+  var rows=document.querySelectorAll('.swipe');
+  var fit=function(){rows.forEach(function(w){if(w.scrollWidth>w.clientWidth+4)w.tabIndex=0;else w.removeAttribute('tabindex');});};
+  fit();window.addEventListener('resize',fit);
   var bar=document.querySelector('header .nav');
   if(!bar||typeof HTMLDialogElement==='undefined')return;
   var links=[['Home','/'],['Sessions','/sessions/'],['About Darlene','/about/'],['FAQ','/faq/'],['Visiting T or C','/visiting/'],['Book','/book/']];
