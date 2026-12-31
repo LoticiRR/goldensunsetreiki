@@ -31,6 +31,8 @@ NAV = [("/sessions/", "Sessions"), ("/about/", "About Darlene"), ("/faq/", "FAQ"
 CSS = """
 /* VOICE calm, warm, unhurried. IDEA golden hour over the T or C mesas.
    PICTURE layered sunset scene. COLOUR night plum, ember, gold. TYPE Sora + Plus Jakarta Sans. */
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:optional}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:optional}
 :root{--night:#1c1022;--plum:#3d2240;--plum2:#5b2f55;--rose:#c9787a;--ember:#e8864a;--gold:#f5bd45;--gold-l:#fdf0cf;
 --ink:#24161f;--muted:#6a5864;--line:#ecdfd3;--bg:#fcf8f2;--card:#fff;--r:20px;--max:1180px}
 *{box-sizing:border-box;min-width:0}
@@ -472,9 +474,8 @@ def page(path, title, desc, body, extra_ld=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Sunset Reiki">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 {pre}
 <style>{CSS}</style>
 {REVEAL}
@@ -607,7 +608,7 @@ HOME = hero(
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">How a session works</span><h2>Four simple steps.</h2><p class="lead">From the moment you arrive to the drive home.</p></div>
 {steps_html(" swipe")}
-<div class="room one"><figure><picture><source type="image/webp" srcset="/img/room-wide.webp"><img src="/img/room-wide.jpg" width="1100" height="619" alt="Reiki room with a padded table, blanket, pillows and a glowing salt lamp" loading="lazy"></picture><figcaption>Where you'll rest</figcaption></figure></div>
+<div class="room one"><figure><picture><source type="image/webp" sizes="(max-width:900px) 92vw, 1100px" srcset="/img/room-wide-680.webp 680w, /img/room-wide.webp 1100w"><img src="/img/room-wide.jpg" width="1100" height="619" alt="Reiki room with a padded table, blanket, pillows and a glowing salt lamp" loading="lazy"></picture><figcaption>Where you'll rest</figcaption></figure></div>
 </div></section>
 
 <section><div class="wrap two">
@@ -699,8 +700,8 @@ SESSIONS = hero("Reiki sessions", f"One simple option: a 30-minute session for $
 </div></section>
 <section class="sand"><div class="wrap">
 <div class="head"><span class="eyebrow">The room</span><h2>A quiet place to land.</h2><p class="lead">This is where your session happens: a padded table, a blanket, pillows and soft light.</p></div>
-<div class="room swipe"><figure><picture><source type="image/webp" srcset="/img/room-table.webp"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="/img/room-chair.webp"><img src="/img/room-chair.jpg" width="900" height="900" alt="Reiki table with green and blue pillows beside a curtained window and an upholstered chair" loading="lazy"></picture><figcaption>Pillows, a blanket and a chair</figcaption></figure></div>
+<div class="room swipe"><figure><picture><source type="image/webp" sizes="(max-width:700px) 80vw, 560px" srcset="/img/room-table-600.webp 600w, /img/room-table.webp 900w"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
+<figure><picture><source type="image/webp" sizes="(max-width:700px) 80vw, 560px" srcset="/img/room-chair-600.webp 600w, /img/room-chair.webp 900w"><img src="/img/room-chair.jpg" width="900" height="900" alt="Reiki table with green and blue pillows beside a curtained window and an upholstered chair" loading="lazy"></picture><figcaption>Pillows, a blanket and a chair</figcaption></figure></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">Step by step</span><h2>What happens in a session.</h2></div>
@@ -852,6 +853,7 @@ def make_icons():
 
 def main():
     shutil.copytree(ROOT / "assets", OUT / "img", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "fonts", OUT / "fonts", dirs_exist_ok=True)
     pages = {
         "index.html": ("/", "Reiki in Truth or Consequences, NM | Golden Sunset Reiki",
                        f"Gentle 30-minute Reiki sessions with Reiki Master Darlene Hanson at Alissa & Company Spa in Truth or Consequences, NM. ${PRICE}. Call to book.", HOME, None),

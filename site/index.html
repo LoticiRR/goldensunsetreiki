@@ -16,13 +16,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Sunset Reiki">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-golden-800.webp 800w, /img/hero-golden-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
 <style>
 /* VOICE calm, warm, unhurried. IDEA golden hour over the T or C mesas.
    PICTURE layered sunset scene. COLOUR night plum, ember, gold. TYPE Sora + Plus Jakarta Sans. */
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:optional}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:optional}
 :root{--night:#1c1022;--plum:#3d2240;--plum2:#5b2f55;--rose:#c9787a;--ember:#e8864a;--gold:#f5bd45;--gold-l:#fdf0cf;
 --ink:#24161f;--muted:#6a5864;--line:#ecdfd3;--bg:#fcf8f2;--card:#fff;--r:20px;--max:1180px}
 *{box-sizing:border-box;min-width:0}
@@ -337,7 +338,7 @@ main>.hero+section .wrap>*{animation:none}
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">How a session works</span><h2>Four simple steps.</h2><p class="lead">From the moment you arrive to the drive home.</p></div>
 <ol class="steps swipe"><li><span class="num">01</span><h3>Fill out a short form</h3><p>Before every session you'll fill out a brief intake form. Arriving a few minutes early gives you time without rushing.</p></li><li><span class="num">02</span><h3>Lie down, fully clothed</h3><p>You rest on a padded table. Shoes come off; everything else stays on. Tell Darlene about anywhere you'd rather she not touch.</p></li><li><span class="num">03</span><h3>Gentle hand positions</h3><p>Darlene places her hands lightly on, or just above, a series of positions from head to feet. No massage, no pressure.</p></li><li><span class="num">04</span><h3>Rest, then take your time</h3><p>Close your eyes and breathe. Falling asleep is fine. Afterward, have some water and a few quiet minutes before driving.</p></li></ol>
-<div class="room one"><figure><picture><source type="image/webp" srcset="/img/room-wide.webp"><img src="/img/room-wide.jpg" width="1100" height="619" alt="Reiki room with a padded table, blanket, pillows and a glowing salt lamp" loading="lazy"></picture><figcaption>Where you'll rest</figcaption></figure></div>
+<div class="room one"><figure><picture><source type="image/webp" sizes="(max-width:900px) 92vw, 1100px" srcset="/img/room-wide-680.webp 680w, /img/room-wide.webp 1100w"><img src="/img/room-wide.jpg" width="1100" height="619" alt="Reiki room with a padded table, blanket, pillows and a glowing salt lamp" loading="lazy"></picture><figcaption>Where you'll rest</figcaption></figure></div>
 </div></section>
 
 <section><div class="wrap two">

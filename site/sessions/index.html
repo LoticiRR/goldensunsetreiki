@@ -16,13 +16,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Sunset Reiki">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-red-800.webp 800w, /img/hero-red-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <style>
 /* VOICE calm, warm, unhurried. IDEA golden hour over the T or C mesas.
    PICTURE layered sunset scene. COLOUR night plum, ember, gold. TYPE Sora + Plus Jakarta Sans. */
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:optional}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:optional}
 :root{--night:#1c1022;--plum:#3d2240;--plum2:#5b2f55;--rose:#c9787a;--ember:#e8864a;--gold:#f5bd45;--gold-l:#fdf0cf;
 --ink:#24161f;--muted:#6a5864;--line:#ecdfd3;--bg:#fcf8f2;--card:#fff;--r:20px;--max:1180px}
 *{box-sizing:border-box;min-width:0}
@@ -339,8 +340,8 @@ main>.hero+section .wrap>*{animation:none}
 </div></section>
 <section class="sand"><div class="wrap">
 <div class="head"><span class="eyebrow">The room</span><h2>A quiet place to land.</h2><p class="lead">This is where your session happens: a padded table, a blanket, pillows and soft light.</p></div>
-<div class="room swipe"><figure><picture><source type="image/webp" srcset="/img/room-table.webp"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="/img/room-chair.webp"><img src="/img/room-chair.jpg" width="900" height="900" alt="Reiki table with green and blue pillows beside a curtained window and an upholstered chair" loading="lazy"></picture><figcaption>Pillows, a blanket and a chair</figcaption></figure></div>
+<div class="room swipe"><figure><picture><source type="image/webp" sizes="(max-width:700px) 80vw, 560px" srcset="/img/room-table-600.webp 600w, /img/room-table.webp 900w"><img src="/img/room-table.jpg" width="900" height="900" alt="Reiki room with a padded table, blanket and pillows, a glowing salt lamp and a lotus print" loading="lazy"></picture><figcaption>A padded table, soft light and a salt lamp</figcaption></figure>
+<figure><picture><source type="image/webp" sizes="(max-width:700px) 80vw, 560px" srcset="/img/room-chair-600.webp 600w, /img/room-chair.webp 900w"><img src="/img/room-chair.jpg" width="900" height="900" alt="Reiki table with green and blue pillows beside a curtained window and an upholstered chair" loading="lazy"></picture><figcaption>Pillows, a blanket and a chair</figcaption></figure></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="head"><span class="eyebrow">Step by step</span><h2>What happens in a session.</h2></div>

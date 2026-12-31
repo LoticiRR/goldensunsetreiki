@@ -10,6 +10,7 @@ for src in sorted(site.rglob('index.html')):
     s=re.sub(r'<script>window\.va=.*?</script><script defer src="/_vercel[^>]*></script>','',s)
     s=re.sub(r'(href|src)="(/[^"]*?)(?:\?v=\d+)?"',lambda m:f'{m[1]}="{rel(m[2],up)}"',s)
     s=re.sub(r'((?:image)?srcset)="([^"]+)"',lambda m:m[1]+'="'+m[2].replace('/img/',up+'img/')+'"',s)
+    s=s.replace('url(/fonts/','url('+up+'fonts/')
     d=out/r; d.parent.mkdir(parents=True,exist_ok=True); d.write_text(s)
 js=(site/'site.js').read_text()
 js=js.replace("(function(){","(function(){\n  var UP=document.querySelector('script[src$=\"site.js\"]').getAttribute('src').replace('site.js','');",1)
