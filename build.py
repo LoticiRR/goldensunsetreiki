@@ -306,6 +306,8 @@ dialog.menu nav a{color:#fff;text-decoration:none;font-family:Sora,sans-serif;fo
 @supports (animation-timeline:view()){
  main>section:not(.hero) .wrap>*{animation:gs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
 }
+/* the first section is often already on screen, so it never starts faded */
+main>.hero+section .wrap>*{animation:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 """
 
